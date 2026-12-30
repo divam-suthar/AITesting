@@ -1,0 +1,218 @@
+Issue Type,Summary,Description,Priority,Labels
+Task,[Valid] Login with registered email and correct password,"Test Case ID: VWO-TC-001
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A valid, active test account exists.
+3. The test account is logged out.
+
+Test Data:
+Valid registered email: [QA_TEST_EMAIL]
+Valid password: [QA_TEST_PASSWORD]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter the valid registered email.
+3. Enter the valid password.
+4. Click Sign In/Login.
+5. Wait for authentication to complete.
+
+Expected Result:
+Authentication succeeds. The user is redirected to the authenticated VWO dashboard. No authentication error is shown. The session is established for the signed-in account.",Critical,functional;login;positive
+Task,[Valid] Enable Remember Me and retain authenticated session,"Test Case ID: VWO-TC-002
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A valid, active test account exists.
+3. Remember Me is enabled for the test configuration.
+4. Browser cookies/storage can be retained.
+
+Test Data:
+Valid registered email: [QA_TEST_EMAIL]
+Valid password: [QA_TEST_PASSWORD]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter valid credentials.
+3. Select Remember Me.
+4. Complete login.
+5. Close and reopen the browser.
+6. Navigate to https://app.vwo.com/.
+
+Expected Result:
+The user remains authenticated or is presented with the configured persistent-session behavior. No credentials are exposed in URL, page source, or visible UI.",High,functional;login;remember-me;positive
+Task,[Valid] Submit forgot-password request for registered email,"Test Case ID: VWO-TC-003
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A valid, active test account exists.
+3. Access to the test mailbox is available.
+
+Test Data:
+Registered test email: [QA_TEST_EMAIL]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Click Forgot Password.
+3. Enter the registered test email.
+4. Submit the request.
+5. Check the test mailbox.
+
+Expected Result:
+A success confirmation is shown without exposing whether the account exists beyond the configured privacy behavior. A password-reset message is delivered to the test mailbox when reset is supported.",High,functional;password-reset;positive
+Task,[Valid] Complete login with a valid 2FA code,"Test Case ID: VWO-TC-004
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A test account has 2FA enabled.
+3. A valid second-factor code can be generated for the test account.
+
+Test Data:
+Valid registered email: [QA_TEST_EMAIL]
+Valid password: [QA_TEST_PASSWORD]
+Valid active 2FA code: [QA_2FA_CODE]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter valid email and password.
+3. Submit the login form.
+4. Enter the valid active 2FA code.
+5. Submit the second factor.
+
+Expected Result:
+The second factor is accepted. The user is redirected to the authenticated VWO dashboard and a secure session is established.",Critical,functional;login;2fa;positive
+Task,[Valid] Complete enterprise SSO login,"Test Case ID: VWO-TC-005
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A test enterprise account and approved SSO provider are configured.
+3. The tester is authorized to access the configured identity provider.
+
+Test Data:
+Enterprise test account: [QA_SSO_ACCOUNT]
+SSO provider: [QA_SSO_PROVIDER]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Select the enterprise SSO option.
+3. Select or enter the configured organization/provider.
+4. Authenticate using the approved test identity.
+5. Return to VWO.
+
+Expected Result:
+Authentication completes through SSO. The user is redirected to the authenticated VWO dashboard for the correct organization without exposing credentials.",Critical,functional;login;sso;positive
+Task,[Invalid] Reject login with malformed email format,"Test Case ID: VWO-TC-006
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. The tester is logged out.
+
+Test Data:
+Malformed email: test@@example
+Password: [QA_TEST_PASSWORD]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter the malformed email.
+3. Enter a password.
+4. Submit the login form.
+
+Expected Result:
+Login is not attempted or completed. A clear email-format validation message is shown. The user remains on the login page and no authenticated session is created.",High,functional;login;negative;validation
+Task,[Invalid] Reject login with empty required fields,"Test Case ID: VWO-TC-007
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. The tester is logged out.
+
+Test Data:
+Email: blank
+Password: blank
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Leave Email blank.
+3. Leave Password blank.
+4. Submit the login form.
+
+Expected Result:
+Login is not completed. Clear required-field messages identify the missing email and password fields. The user remains on the login page.",High,functional;login;negative;validation
+Task,[Invalid] Reject login with incorrect password,"Test Case ID: VWO-TC-008
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A valid, active test account exists.
+3. The tester is logged out.
+
+Test Data:
+Valid registered email: [QA_TEST_EMAIL]
+Incorrect password: [INVALID_TEST_PASSWORD]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter the valid registered email.
+3. Enter an incorrect password.
+4. Submit the login form.
+
+Expected Result:
+Authentication fails. A clear, actionable authentication error is shown. The user remains logged out and is not redirected to the dashboard.",Critical,functional;login;negative;authentication
+Task,[Invalid] Reject expired password-reset token,"Test Case ID: VWO-TC-009
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. An expired password-reset token is available from approved test setup.
+3. The reset page is accessible.
+
+Test Data:
+Expired reset token: [EXPIRED_QA_RESET_TOKEN]
+
+Test Steps:
+1. Open the password-reset URL containing the expired token.
+2. Enter a new password that meets the configured policy.
+3. Confirm the password.
+4. Submit the reset form.
+
+Expected Result:
+The password is not changed. A clear expired/invalid-token message is shown. No authenticated session is created.",Critical,functional;password-reset;negative;security
+Task,[Invalid] Reject login with an incorrect 2FA code,"Test Case ID: VWO-TC-010
+
+Type: Functional
+
+Preconditions:
+1. QA environment is available.
+2. A test account has 2FA enabled.
+3. Valid email/password credentials are available.
+4. The tester is logged out.
+
+Test Data:
+Valid registered email: [QA_TEST_EMAIL]
+Valid password: [QA_TEST_PASSWORD]
+Invalid 2FA code: [INVALID_2FA_CODE]
+
+Test Steps:
+1. Open https://app.vwo.com/.
+2. Enter valid email and password.
+3. Submit the login form.
+4. Enter an incorrect 2FA code.
+5. Submit the second factor.
+
+Expected Result:
+The second factor is rejected. The user is not authenticated and is not redirected to the dashboard. A clear 2FA error is shown.",Critical,functional;login;2fa;negative;authentication
