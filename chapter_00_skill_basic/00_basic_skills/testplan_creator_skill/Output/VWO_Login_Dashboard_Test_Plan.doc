@@ -1,0 +1,203 @@
+TEST PLAN: VWO Login Dashboard
+Project: VWO.com Login Dashboard
+Version: 1.0.0
+Author: [Your Name/QA Team]
+Date: October 26, 2023
+
+1. Objective
+The goal of this test plan is to ensure the quality, functionality, and reliability of the VWO Login Dashboard. The testing will ensure that users can securely access their accounts, manage their credentials, and navigate the authentication flow without errors or security vulnerabilities.
+
+Key Metrics:
+
+Track both leading and lagging indicators for the login flow's impact.
+Monitor guardrail metrics to identify and stop security risks or performance bottlenecks early.
+Technology Stack involved:
+
+Sprint Boot
+MySQL
+Documentation via Flagger
+2. Scope
+The scope of the Test Plan for the VWO Login Dashboard includes:
+
+Functional Testing:
+Verify all login and registration functionalities as per the PRD.
+Test various scenarios for successful login, failed login (wrong credentials), and account lockout.
+Validate User Authentication and Authorization for protected dashboard areas.
+Data Validation Testing:
+Ensure the API/UI validates input data (e.g., email formats, password complexity).
+Test boundary values for input fields (min/max characters).
+Validate the accuracy of the data returned during the "Forgot Password" flow.
+Error Handling Testing:
+Verify appropriate error codes (e.g., 401 Unauthorized, 404 Not Found).
+Check that error responses do not disclose sensitive system information.
+Validate the system's ability to handle unexpected inputs gracefully.
+Performance Testing:
+Assess response times for login requests under normal and peak loads.
+Measure throughput to handle concurrent user logins.
+Security Testing:
+Conduct vulnerability assessments (SQL injection, XSS, CSRF).
+Validate secure data transmission (HTTPS/TLS).
+Check for proper session management and cookie security.
+Integration Testing:
+Verify interaction between the Login Dashboard and the main Application Dashboard.
+Test data consistency across registration and login services.
+Compatibility Testing:
+Test the dashboard on different platforms, browsers, and mobile devices.
+Documentation Review:
+Assess the clarity and accuracy of the Login API/UI documentation.
+Load Testing:
+Evaluate behavior under high concurrent user logins during peak marketing events.
+Regression Testing:
+Ensure bug fixes in the login flow do not break existing registration features.
+Edge Case Testing:
+Test "Expired Session" scenarios, "Incorrect Password" retries, and concurrent logins from different devices.
+Concurrency Testing:
+Assess behavior when multiple login attempts are made from different IPs simultaneously.
+Ad Hoc Testing:
+Exploratory testing to find usability issues in the login UI.
+Usability Testing:
+Evaluate the ease of the login/signup flow for the end-user.
+CI/CD Testing:
+Validate the login module behavior within the deployment pipeline.
+Performance Monitoring:
+Track real-time performance of the authentication gate.
+Backup and Recovery Testing:
+Validate that user credentials and profile data are correctly backed up.
+Internationalization Testing:
+Test the login UI with different language settings (if applicable).
+Rate Limiting Testing:
+Verify that brute-force attacks are prevented by rate-limiting login attempts.
+Third-Party Integration Testing:
+Validate Social Login integrations (e.g., Google, Facebook, Apple ID).
+Note: The scope may evolve based on feedback and discovered requirements during the testing phase.
+
+3. Inclusions
+The following specific operations will be covered:
+
+Create (Registration) Operations:
+
+Test the ability to create new user accounts with valid/invalid data.
+Verify that account creation success messages and errors are displayed correctly.
+Read (Login/Profile) Operations:
+
+Test the ability to retrieve user profile data upon successful login.
+Verify the system handles non-existent user credentials correctly.
+Update (Profile/Password) Operations:
+
+Test the ability to update passwords, emails, and profile information.
+Validate that updated data is correctly reflected in the database.
+Delete (Logout/Account Deletion) Operations:
+
+Test the "Logout" functionality to clear active sessions.
+Validate that account deletion (if applicable) removes all associated data.
+Boundary Testing:
+
+Test password length limits (Min/Max).
+Test input field limits (Character counts).
+Concurrency & Data Validation:
+
+Test simultaneous login attempts.
+Verify data validation for mandatory fields (Username, Password, Email).
+Authentication & Security:
+
+Test CRUD operations for both authenticated and unauthenticated users.
+Test for security vulnerabilities (SQLi, XSS) during the login submission.
+Performance & Integration:
+
+Measure response time for login requests under load.
+Verify data consistency between the Login Dashboard and the internal DB.
+Regression & Compatibility:
+
+Verify that login fixes do not break the Registration flow.
+Verify UI compatibility across various browsers and mobile OS versions.
+4. Test Environments
+OS & Browsers:
+
+Windows 10 – Chrome, Firefox, Edge
+Mac OS – Safari Browser
+Android Mobile OS – Chrome
+iPhone Mobile OS – Safari
+Environment URLs:
+
+Name	Env URL
+QA	https://vwo.com/qa-login-dashboard
+Pre-Prod	https://vwo.com/staging-login-dashboard
+5. Defect Reporting Procedure
+Criteria: Any deviation from the PRD, UI/UX inconsistencies, or technical errors.
+Process: Defects must be reported via the standard template including:
+Description, Steps to Reproduce, Expected vs. Actual Result.
+Attachments (Screenshots/Logs).
+Triage: Defects are prioritized (Low, Medium, High, Critical) and assigned to respective teams.
+Tools: JIRA Bug Tracking Tool.
+Roles:
+Frontend: Devesh
+Backend: Sonal
+DevOps: Prajeeth
+Communication: Status updates provided via Daily Status Emails and JIRA comments.
+6. Test Strategy
+Step 1: Test Case Creation We will use the following design techniques:
+
+Equivalence Class Partitioning
+Boundary Value Analysis
+Decision Table Testing
+State Transition Testing
+Use Case Testing
+Expert Techniques: Error Guessing and Exploratory Testing.
+Step 2: Execution Procedure
+
+Smoke Testing: Conducted on every new build to verify critical login/signup paths.
+Build Rejection: If Smoke Testing fails, the build is rejected.
+In-Depth Testing: Once a stable build is confirmed, full regression and functional testing begins.
+Parallel Testing: Multiple resources will test across different supported environments simultaneously.
+Reporting: Bugs are logged in JIRA; a daily status email is sent to management.
+Step 3: Best Practices
+
+Context-Driven Testing: Testing specifically for the VWO user journey.
+Shift-Left Testing: Testing begins as soon as the login UI/API components are ready.
+Exploratory Testing: Dedicated time for non-scripted testing.
+End-to-End Flow Testing: Simulating the full user journey from Registration $\rightarrow$ Login $\rightarrow$ Dashboard.
+7. Test Schedule
+Timeline: 2 Sprints
+
+Task	Duration
+Creating Test Plan	Day 1-2
+Test Case Creation	Day 3-7
+Test Case Execution	Day 8-14
+Summary Reports Submission	Day 15
+8. Test Deliverables
+Test Plan
+Test Scenarios
+Test Cases
+Test Summary Reports
+Defect Reports (JIRA)
+9. Entry and Exit Criteria
+Requirement Analysis
+
+Entry: Receipt of PRDs and Project Details.
+Exit: Requirements explored and all doubts cleared by the testing team.
+Test Execution
+
+Entry: Test Scenarios/Cases signed off by the client; Application is ready for testing.
+Exit: Test Case Reports and Defect Reports are finalized.
+Test Closure
+
+Entry: Test Case Reports and Defect Reports are ready.
+Exit: Final Test Summary Report submitted.
+10. Tools
+JIRA: Bug Tracking
+Mind Map Tool: Test Coverage Mapping
+Snipping Screenshot Tool: Evidence Collection
+Word and Excel: Documentation
+11. Risks and Mitigations
+Risk	Mitigation
+Non-Availability of a Resource	Backup Resource Planning
+Build URL is not working	Resources will work on other tasks/documentation
+Less time for Testing	Ramp up the resources based on Client needs dynamically
+12. Approvals
+The team will submit the following for Client Approval:
+
+Test Plan
+Test Scenarios
+Test Cases
+Reports
+Note: Testing will only proceed to the next phase upon formal approval of the current stage.
